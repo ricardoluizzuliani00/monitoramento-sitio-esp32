@@ -1,0 +1,1453 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1520">
+<meta name="robots" content="noindex,nofollow">
+<title>Câmeras - Sítio 4 Irmãos</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/detalhes.css">
+
+<style>
+:root {
+    --cam-fundo:#0b0d0f;
+    --cam-card:#111c27;
+    --cam-card2:#0d1721;
+    --cam-borda:rgba(199,169,91,.65);
+    --cam-dourado:#d6ac38;
+    --cam-texto:#f5f5f5;
+    --cam-secundario:#aeb8c2;
+    --cam-azul:#078fd8;
+    --cam-verde:#2ecc71;
+    --cam-vermelho:#e74c3c;
+}
+
+body {
+    background:var(--cam-fundo);
+    color:var(--cam-texto);
+    border:2px solid rgba(199,169,91,.60);
+    border-radius:22px;
+    min-height:100vh;
+}
+
+.cabecalho {
+    width:100%;
+    max-width:1200px;
+    margin:0 auto 12px;
+    padding:0 20px;
+}
+
+.cabecalho img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+
+.pagina-cameras {
+    width:calc(100% - 40px);
+    max-width:1200px;
+    margin:0 auto;
+    padding:12px 20px 8px;
+}
+
+.topo-cameras {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:16px;
+    padding-bottom:14px;
+    border-bottom:2px solid #2b3137;
+}
+
+.voltar-cameras {
+    display:inline-block;
+    padding:9px 18px;
+    color:#e8bd48;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:800;
+    border:1px solid #c79e27;
+    border-radius:24px;
+    white-space:nowrap;
+    width:fit-content;
+    flex:none;
+}
+
+.voltar-cameras:hover {
+    background:#c7a95b;
+    color:#0b0d0f;
+}
+
+.titulo-cameras {
+    text-align:center;
+}
+
+.titulo-cameras span {
+    color:var(--cam-dourado);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:2.5px;
+}
+
+.titulo-cameras h1 {
+    margin:4px 0 0;
+    font-size:clamp(21px,3vw,30px);
+}
+
+.estado-geral {
+    padding:8px 13px;
+    color:var(--cam-secundario);
+    background:#0c1013;
+    border:1px solid #47515a;
+    border-radius:24px;
+    font-size:12px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.card-camera {
+    margin-top:15px;
+    padding:20px;
+    background:linear-gradient(180deg,#111c27,#0e1720);
+    border:1px solid var(--cam-borda);
+    border-radius:18px;
+}
+
+.card-titulo {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:14px;
+}
+
+.card-titulo h2 {
+    margin:0;
+    color:var(--cam-dourado);
+    font-size:18px;
+}
+
+.etiqueta {
+    padding:6px 11px;
+    border:1px solid #47515a;
+    border-radius:20px;
+    color:var(--cam-secundario);
+    font-size:11px;
+    font-weight:800;
+}
+
+.visual-camera {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:260px;
+    aspect-ratio:16/9;
+    overflow:hidden;
+    background:#05090d;
+    border:1px solid #35424d;
+    border-radius:13px;
+}
+
+.visual-camera img {
+    display:none;
+    width:100%;
+    height:100%;
+    max-height:620px;
+    object-fit:contain;
+}
+
+.placeholder-camera {
+    padding:20px;
+    text-align:center;
+    color:#9ba8b5;
+}
+
+.placeholder-camera .icone {
+    display:block;
+    margin-bottom:12px;
+    font-size:48px;
+}
+
+.placeholder-camera strong {
+    display:block;
+    margin-bottom:6px;
+    color:#e5e9ed;
+}
+
+.controles-camera {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:14px;
+}
+
+.botao-camera {
+    padding:10px 16px;
+    color:#111418;
+    background:#d4af37;
+    border:1px solid #d4af37;
+    border-radius:22px;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.botao-camera:hover {
+    filter:brightness(1.1);
+}
+
+.botao-camera.secundario {
+    color:#e8bd48;
+    background:transparent;
+}
+
+.botao-camera.perigo {
+    color:#fff;
+    background:#922f2f;
+    border-color:#b94a4a;
+}
+
+.botao-camera:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.aviso-camera {
+    margin:12px 0 0;
+    color:#9ba8b5;
+    font-size:12px;
+    line-height:1.5;
+}
+
+.grade-status {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+}
+
+.item-status {
+    min-width:0;
+    padding:14px;
+    background:#0b141d;
+    border:1px solid #34414c;
+    border-radius:12px;
+}
+
+.item-status span {
+    display:block;
+    margin-bottom:7px;
+    color:#aeb8c2;
+    font-size:11px;
+}
+
+.item-status strong {
+    display:block;
+    overflow-wrap:anywhere;
+    color:#f5f5f5;
+    font-size:15px;
+}
+
+.lista-fotos {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:13px;
+}
+
+.foto-item {
+    min-width:0;
+    overflow:hidden;
+    background:#0b141d;
+    border:1px solid #34414c;
+    border-radius:12px;
+}
+
+.foto-item img {
+    display:block;
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    background:#05090d;
+    cursor:pointer;
+}
+
+.foto-info {
+    padding:10px;
+}
+
+.foto-info small {
+    display:block;
+    margin-bottom:8px;
+    color:#aeb8c2;
+    font-size:11px;
+}
+
+.foto-acoes {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.foto-acoes button {
+    flex:1;
+    padding:7px 8px;
+    color:#e8bd48;
+    background:#111c27;
+    border:1px solid #765f1d;
+    border-radius:15px;
+    font-size:10px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.lista-eventos {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.evento {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:12px 14px;
+    background:#0b141d;
+    border:1px solid #34414c;
+    border-radius:10px;
+    font-size:12px;
+}
+
+.evento span {
+    color:#aeb8c2;
+}
+
+.mensagem-vazia {
+    padding:20px;
+    color:#aeb8c2;
+    background:#0b141d;
+    border:1px dashed #47515a;
+    border-radius:12px;
+    text-align:center;
+    font-size:13px;
+}
+
+.acoes-galeria {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.modal {
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(0,0,0,.82);
+}
+
+.modal.aberto {
+    display:flex;
+}
+
+.modal-conteudo {
+    width:100%;
+    max-width:420px;
+    padding:22px;
+    background:#111c27;
+    border:1px solid var(--cam-borda);
+    border-radius:16px;
+}
+
+.modal-conteudo h2 {
+    margin:0 0 12px;
+    color:var(--cam-dourado);
+    font-size:19px;
+}
+
+.modal-conteudo p {
+    color:#aeb8c2;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.modal-conteudo input {
+    display:block;
+    width:100%;
+    margin:12px 0;
+    padding:12px;
+    color:white;
+    background:#080e14;
+    border:1px solid #47515a;
+    border-radius:9px;
+    box-sizing:border-box;
+}
+
+.modal-acoes {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:15px;
+}
+
+.foto-ampliada {
+    max-width:95vw;
+    max-height:90vh;
+    object-fit:contain;
+}
+
+.footer-sitio {
+    width:calc(100% - 40px);
+    max-width:1200px;
+    margin:0 auto;
+}
+
+@media(max-width:850px) {
+    .grade-status {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .lista-fotos {
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px) {
+    .pagina-cameras {
+        width:100%;
+        padding:10px 12px 8px;
+    }
+
+    .topo-cameras {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+    }
+
+    .titulo-cameras {
+        grid-column:1 / 3;
+        grid-row:2;
+    }
+
+    .estado-geral {
+        justify-self:end;
+    }
+
+    .card-camera {
+        padding:14px;
+    }
+
+    .visual-camera {
+        min-height:190px;
+    }
+
+    .lista-fotos {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .controles-camera .botao-camera {
+        flex:1 1 130px;
+    }
+
+    .footer-sitio {
+        width:100%;
+    }
+}
+
+@media(max-width:360px) {
+    .grade-status {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .lista-fotos {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+
+<main class="pagina-cameras">
+
+    <header class="topo-cameras">
+        <a href="index.html" class="voltar-cameras">← Voltar</a>
+
+        <div class="titulo-cameras">
+            <span>SÍTIO 4 IRMÃOS</span>
+            <h1>📷 Monitoramento de Câmeras</h1>
+        </div>
+
+        <div id="estado-geral" class="estado-geral">
+            🟡 Aguardando...
+        </div>
+    </header>
+
+    <!-- VISUALIZAÇÃO -->
+    <section class="card-camera">
+        <div class="card-titulo">
+            <h2>📹 Câmera 01</h2>
+            <span class="etiqueta" id="estado-stream">Visualização parada</span>
+        </div>
+
+        <div class="visual-camera">
+            <img id="imagem-live" alt="Imagem ao vivo da câmera">
+            <div class="placeholder-camera" id="placeholder-live">
+                <span class="icone">📷</span>
+                <strong>Aguardando ESP32-CAM</strong>
+                <span>A imagem aparecerá aqui quando o equipamento estiver conectado.</span>
+            </div>
+        </div>
+
+        <div class="controles-camera">
+            <button class="botao-camera" id="btn-live" type="button">
+                ▶ Iniciar visualização
+            </button>
+
+            <button class="botao-camera secundario" id="btn-captura" type="button">
+                📸 Capturar foto
+            </button>
+        </div>
+
+        <p class="aviso-camera" id="aviso-live">
+            A visualização utiliza imagens JPEG enviadas ao Firebase. O envio de quadros depende do firmware da câmera.
+        </p>
+    </section>
+
+    <!-- STATUS -->
+    <section class="card-camera">
+        <div class="card-titulo">
+            <h2>📡 Status do equipamento</h2>
+            <span class="etiqueta" id="status-equipamento">Sem comunicação</span>
+        </div>
+
+        <div class="grade-status">
+            <div class="item-status">
+                <span>Conexão</span>
+                <strong id="status-online">Aguardando</strong>
+            </div>
+
+            <div class="item-status">
+                <span>Wi-Fi (RSSI)</span>
+                <strong id="status-wifi">--</strong>
+            </div>
+
+            <div class="item-status">
+                <span>Endereço IP</span>
+                <strong id="status-ip">--</strong>
+            </div>
+
+            <div class="item-status">
+                <span>Última atualização</span>
+                <strong id="status-atualizacao">--</strong>
+            </div>
+
+            <div class="item-status">
+                <span>Sensor PIR</span>
+                <strong id="status-pir">--</strong>
+            </div>
+
+            <div class="item-status">
+                <span>Telegram</span>
+                <strong id="status-telegram">--</strong>
+            </div>
+
+            <div class="item-status">
+                <span>Último movimento</span>
+                <strong id="status-movimento">--</strong>
+            </div>
+
+            <div class="item-status">
+                <span>Firebase</span>
+                <strong id="status-firebase">Conectando...</strong>
+            </div>
+        </div>
+
+        <div class="controles-camera">
+            <button class="botao-camera secundario" id="btn-pir" type="button" disabled>
+                Ativar/desativar PIR
+            </button>
+        </div>
+        <p class="aviso-camera" id="aviso-pir">
+            O controle do PIR ficará disponível após a configuração do ESP32-CAM.
+        </p>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="card-camera">
+        <div class="card-titulo">
+            <h2>🖼️ Galeria de fotografias</h2>
+            <span class="etiqueta" id="total-fotos">0 fotos</span>
+        </div>
+
+        <div class="acoes-galeria">
+            <span class="aviso-camera">Fotografias registradas pela câmera.</span>
+            <button class="botao-camera perigo" id="btn-limpar" type="button">
+                🗑️ Limpar galeria
+            </button>
+        </div>
+
+        <div id="galeria" class="lista-fotos">
+            <div class="mensagem-vazia">Aguardando fotografias...</div>
+        </div>
+
+        <div class="controles-camera">
+            <button class="botao-camera secundario" id="btn-mais-fotos" type="button" disabled>
+                Carregar mais fotos
+            </button>
+        </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="card-camera">
+        <div class="card-titulo">
+            <h2>🚨 Histórico de movimentações</h2>
+        </div>
+
+        <div id="lista-eventos" class="lista-eventos">
+            <div class="mensagem-vazia">Aguardando eventos da câmera...</div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer-sitio"></footer>
+
+<!-- MODAL LOGIN -->
+<div class="modal" id="modal-login">
+    <div class="modal-conteudo">
+        <h2>🔐 Acesso administrativo</h2>
+        <p>Informe a senha da conta administrativa para autorizar esta operação.</p>
+
+        <input type="email" id="admin-email" value="rlz_ri@hotmail.com" autocomplete="username">
+        <input type="password" id="admin-senha" placeholder="Senha administrativa" autocomplete="current-password">
+
+        <div class="modal-acoes">
+            <button class="botao-camera" id="btn-confirmar-login" type="button">Entrar</button>
+            <button class="botao-camera secundario" id="btn-cancelar-login" type="button">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CONFIRMAÇÃO -->
+<div class="modal" id="modal-confirmacao">
+    <div class="modal-conteudo">
+        <h2 id="titulo-confirmacao">Confirmar operação</h2>
+        <p id="texto-confirmacao">Deseja continuar?</p>
+        <div class="modal-acoes">
+            <button class="botao-camera perigo" id="btn-confirmar-acao" type="button">Confirmar</button>
+            <button class="botao-camera secundario" id="btn-cancelar-acao" type="button">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL FOTO -->
+<div class="modal" id="modal-foto">
+    <img class="foto-ampliada" id="foto-ampliada" alt="Fotografia ampliada">
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    get,
+    set,
+    update,
+    remove,
+    query,
+    orderByKey,
+    limitToLast,
+    endBefore
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+/* =====================================================
+   CONFIGURAÇÃO FIREBASE
+===================================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAVZ54IvjMVxydNMszFw06oFEfcRAtDbB0",
+    authDomain: "sitio-4-irmaos.firebaseapp.com",
+    databaseURL: "https://sitio-4-irmaos-default-rtdb.firebaseio.com",
+    projectId: "sitio-4-irmaos",
+    storageBucket: "sitio-4-irmaos.firebasestorage.app",
+    messagingSenderId: "638501718411",
+    appId: "1:638501718411:web:66ac7d32da48f5f85b078e"
+};
+
+const app = initializeApp(firebaseConfig, "cameraPublica");
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+const CAMINHO = "cameras/camera1";
+const CAMINHO_MIDIA = "cameras_midia/camera1";
+
+const TEMPO_ONLINE = 45000;
+const LIMITE_FOTOS_POR_PAGINA = 24;
+const LIMITE_EVENTOS = 30;
+const LIMITE_GALERIA = 100;
+
+let cameraOnline = false;
+let pirAtivo = false;
+let visualizacaoAtiva = false;
+let ultimaChaveFoto = null;
+let carregandoFotos = false;
+let fotosCarregadas = new Map();
+let acaoAdministrativa = null;
+let loginEmAndamento = false;
+let timerLive = null;
+let ultimaImagemTimestamp = 0;
+
+/* =====================================================
+   ELEMENTOS
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+const imagemLive = $("imagem-live");
+const placeholderLive = $("placeholder-live");
+
+function mostrarMensagem(elemento, mensagem) {
+    elemento.textContent = mensagem;
+}
+
+function formatarData(timestamp) {
+    if (!timestamp) return "--";
+
+    let numero = Number(timestamp);
+    if (!Number.isFinite(numero)) return "--";
+
+    if (numero < 1000000000000) numero *= 1000;
+
+    const data = new Date(numero);
+
+    if (Number.isNaN(data.getTime())) return "--";
+
+    return data.toLocaleString("pt-BR");
+}
+
+function timestampAtual() {
+    return Date.now();
+}
+
+function converterTimestamp(valor) {
+    const numero = Number(valor || 0);
+    if (!numero) return 0;
+    return numero < 1000000000000 ? numero * 1000 : numero;
+}
+
+function criarImagemValida(base64) {
+    if (!base64) return "";
+
+    if (base64.startsWith("data:image/")) return base64;
+
+    return "data:image/jpeg;base64," + base64;
+}
+
+function escaparHTML(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[caractere]);
+}
+
+function atualizarEstadoGeral(texto) {
+    $("estado-geral").textContent = texto;
+}
+
+/* =====================================================
+   STATUS DA CÂMERA
+===================================================== */
+
+function atualizarStatus(status = {}) {
+    const timestamp = converterTimestamp(
+        status.timestamp || status.ultima_atualizacao || 0
+    );
+
+    const recente = timestamp > 0 &&
+        (timestampAtual() - timestamp) <= TEMPO_ONLINE;
+
+    cameraOnline = Boolean(status.online) && recente;
+
+    $("status-online").textContent = cameraOnline ? "ONLINE" : "OFFLINE";
+
+    $("status-equipamento").textContent =
+        cameraOnline ? "Equipamento conectado" : "Sem comunicação";
+
+    $("estado-geral").textContent =
+        cameraOnline ? "🟢 Câmera online" : "🔴 Câmera offline";
+
+    $("status-wifi").textContent =
+        status.wifi_rssi !== undefined ? status.wifi_rssi + " dBm" : "--";
+
+    $("status-ip").textContent = status.ip || "--";
+
+    $("status-atualizacao").textContent =
+        timestamp ? formatarData(timestamp) : "--";
+
+    pirAtivo = Boolean(status.pir);
+
+    $("status-pir").textContent =
+        status.pir === undefined ? "--" : pirAtivo ? "ATIVO" : "DESATIVADO";
+
+    $("status-telegram").textContent =
+        status.telegram === undefined ? "--" :
+        status.telegram ? "Configurado" : "Indisponível";
+
+    $("btn-pir").disabled = !cameraOnline || status.pir === undefined;
+
+    $("aviso-pir").textContent = cameraOnline
+        ? "O controle altera a configuração do sensor PIR no Firebase."
+        : "Aguardando conexão da câmera para controlar o PIR.";
+
+    if (!cameraOnline && visualizacaoAtiva) {
+        pararVisualizacao(false);
+    }
+}
+
+/* =====================================================
+   ACOMPANHAMENTO DA CONEXÃO
+===================================================== */
+
+onValue(ref(db, `${CAMINHO}/status`), snapshot => {
+    atualizarStatus(snapshot.val() || {});
+    $("status-firebase").textContent = "Conectado";
+}, erro => {
+    $("status-firebase").textContent = "Erro de leitura";
+    atualizarEstadoGeral("⚠️ Falha no Firebase");
+    console.error("Erro status câmera:", erro);
+});
+
+onValue(ref(db, `${CAMINHO}/ultima_atualizacao`), snapshot => {
+    const valor = converterTimestamp(snapshot.val());
+    if (!valor) return;
+
+    const statusRef = ref(db, `${CAMINHO}/status`);
+    get(statusRef).then(s => {
+        const status = s.val() || {};
+        status.timestamp = Math.max(
+            converterTimestamp(status.timestamp),
+            valor
+        );
+        atualizarStatus(status);
+    }).catch(console.error);
+});
+
+/* =====================================================
+   ÚLTIMO MOVIMENTO
+===================================================== */
+
+onValue(
+    query(ref(db, `${CAMINHO}/eventos`), orderByKey(), limitToLast(LIMITE_EVENTOS)),
+    snapshot => {
+        const eventos = [];
+
+        snapshot.forEach(item => {
+            eventos.push({
+                id:item.key,
+                ...(item.val() || {})
+            });
+        });
+
+        eventos.reverse();
+
+        const lista = $("lista-eventos");
+        lista.innerHTML = "";
+
+        if (!eventos.length) {
+            lista.innerHTML = '<div class="mensagem-vazia">Nenhuma movimentação registrada.</div>';
+            $("status-movimento").textContent = "--";
+            return;
+        }
+
+        $("status-movimento").textContent =
+            formatarData(eventos[0].timestamp);
+
+        eventos.forEach(evento => {
+            const linha = document.createElement("div");
+            linha.className = "evento";
+
+            const tipo = escaparHTML(
+                evento.tipo || "Movimentação"
+            );
+
+            linha.innerHTML = `
+                <strong>🚨 ${tipo}</strong>
+                <span>${escaparHTML(formatarData(evento.timestamp))}</span>
+            `;
+
+            lista.appendChild(linha);
+        });
+    },
+    erro => {
+        console.error("Erro ao carregar eventos:", erro);
+    }
+);
+
+/* =====================================================
+   VISUALIZAÇÃO AO VIVO
+===================================================== */
+
+function mostrarImagemLive(base64, timestamp) {
+    const ts = converterTimestamp(timestamp);
+
+    if (!base64 || !ts || ts < ultimaImagemTimestamp) return;
+
+    ultimaImagemTimestamp = ts;
+
+    imagemLive.src = criarImagemValida(base64);
+    imagemLive.style.display = "block";
+    placeholderLive.style.display = "none";
+    $("estado-stream").textContent = "Imagem recebida";
+}
+
+function pararVisualizacao(enviarComando = true) {
+    visualizacaoAtiva = false;
+
+    if (timerLive) {
+        clearInterval(timerLive);
+        timerLive = null;
+    }
+
+    $("btn-live").textContent = "▶ Iniciar visualização";
+    $("estado-stream").textContent = "Visualização parada";
+
+    if (enviarComando) {
+        set(ref(db, `${CAMINHO}/config/live_ate`), 0)
+            .catch(console.error);
+    }
+}
+
+async function iniciarVisualizacao() {
+    if (!cameraOnline) {
+        alert("A câmera está offline. Não é possível iniciar a visualização.");
+        return;
+    }
+
+    visualizacaoAtiva = true;
+    ultimaImagemTimestamp = 0;
+
+    $("btn-live").textContent = "■ Parar visualização";
+    $("estado-stream").textContent = "Solicitando imagem...";
+
+    try {
+        const validade = timestampAtual() + 5 * 60 * 1000;
+
+        await set(
+            ref(db, `${CAMINHO}/config/live_ate`),
+            validade
+        );
+
+        if (timerLive) clearInterval(timerLive);
+
+        timerLive = setInterval(async () => {
+            if (!visualizacaoAtiva) return;
+
+            if (document.hidden) {
+                pararVisualizacao();
+                return;
+            }
+
+            try {
+                await set(
+                    ref(db, `${CAMINHO}/config/live_ate`),
+                    timestampAtual() + 5 * 60 * 1000
+                );
+            } catch (erro) {
+                console.error("Erro renovando visualização:", erro);
+            }
+        }, 15000);
+
+    } catch (erro) {
+        console.error(erro);
+        pararVisualizacao(false);
+        alert("Não foi possível solicitar a visualização. Verifique as permissões do Firebase.");
+    }
+}
+
+onValue(ref(db, `${CAMINHO_MIDIA}/live`), snapshot => {
+    const dados = snapshot.val();
+    if (!dados) return;
+
+    if (!visualizacaoAtiva) return;
+
+    mostrarImagemLive(
+        dados.jpg || dados.imagem || "",
+        dados.ts || dados.timestamp
+    );
+});
+
+$("btn-live").addEventListener("click", () => {
+    if (visualizacaoAtiva) {
+        pararVisualizacao();
+    } else {
+        iniciarVisualizacao();
+    }
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && visualizacaoAtiva) {
+        pararVisualizacao();
+    }
+});
+
+window.addEventListener("pagehide", () => {
+    if (visualizacaoAtiva) {
+        pararVisualizacao();
+    }
+});
+
+/* =====================================================
+   CAPTURA MANUAL
+===================================================== */
+
+$("btn-captura").addEventListener("click", async () => {
+    if (!cameraOnline) {
+        alert("A câmera está offline.");
+        return;
+    }
+
+    const botao = $("btn-captura");
+    botao.disabled = true;
+    botao.textContent = "Solicitando...";
+
+    try {
+        await set(
+            ref(db, `${CAMINHO}/config/captura_pedido`),
+            timestampAtual()
+        );
+
+        alert("Solicitação enviada. A foto aparecerá na galeria quando a câmera responder.");
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível solicitar a captura. Verifique as permissões.");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "📸 Capturar foto";
+    }
+});
+
+/* =====================================================
+   CONTROLE PIR
+===================================================== */
+
+$("btn-pir").addEventListener("click", async () => {
+    if (!cameraOnline) return;
+
+    const novoEstado = !pirAtivo;
+
+    try {
+        await set(
+            ref(db, `${CAMINHO}/config/pir_ativo`),
+            novoEstado
+        );
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível alterar o PIR. Verifique as permissões.");
+    }
+});
+
+/* =====================================================
+   GALERIA
+===================================================== */
+
+function criarCartaoFoto(id, dados) {
+    const cartao = document.createElement("article");
+    cartao.className = "foto-item";
+
+    const data = formatarData(dados.timestamp);
+    const origem = escaparHTML(dados.origem || "Câmera");
+
+    const imagem = dados.mini
+        ? criarImagemValida(dados.mini)
+        : "";
+
+    cartao.innerHTML = `
+        <img
+            src="${imagem}"
+            alt="Fotografia da câmera"
+            loading="lazy"
+            data-foto="${escaparHTML(id)}"
+        >
+
+        <div class="foto-info">
+            <small>${escaparHTML(data)} · ${origem}</small>
+
+            <div class="foto-acoes">
+                <button type="button" data-abrir="${escaparHTML(id)}">
+                    Ampliar
+                </button>
+
+                <button type="button" data-excluir="${escaparHTML(id)}">
+                    Excluir
+                </button>
+            </div>
+        </div>
+    `;
+
+    const img = cartao.querySelector("img");
+
+    if (!imagem) {
+        img.style.opacity = ".3";
+        img.alt = "Miniatura não disponível";
+    }
+
+    return cartao;
+}
+
+async function carregarFotos(inicial = true) {
+    if (carregandoFotos) return;
+    carregandoFotos = true;
+
+    const galeria = $("galeria");
+    const botaoMais = $("btn-mais-fotos");
+
+    try {
+        let consulta = query(
+            ref(db, `${CAMINHO}/fotos`),
+            orderByKey(),
+            limitToLast(LIMITE_FOTOS_POR_PAGINA)
+        );
+
+        if (!inicial && ultimaChaveFoto) {
+            consulta = query(
+                ref(db, `${CAMINHO}/fotos`),
+                orderByKey(),
+                endBefore(ultimaChaveFoto),
+                limitToLast(LIMITE_FOTOS_POR_PAGINA)
+            );
+        }
+
+        const snapshot = await get(consulta);
+
+        if (inicial) {
+            galeria.innerHTML = "";
+            fotosCarregadas.clear();
+        }
+
+        const itens = [];
+
+        snapshot.forEach(item => {
+            itens.push({
+                id:item.key,
+                ...(item.val() || {})
+            });
+        });
+
+        if (!itens.length && inicial) {
+            galeria.innerHTML =
+                '<div class="mensagem-vazia">Nenhuma fotografia disponível.</div>';
+            $("total-fotos").textContent = "0 fotos";
+            botaoMais.disabled = true;
+            return;
+        }
+
+        itens.reverse();
+
+        if (itens.length) {
+            ultimaChaveFoto = itens[itens.length - 1].id;
+        }
+
+        itens.forEach(foto => {
+            if (fotosCarregadas.has(foto.id)) return;
+
+            fotosCarregadas.set(foto.id, foto);
+
+            galeria.appendChild(
+                criarCartaoFoto(foto.id, foto)
+            );
+        });
+
+        $("total-fotos").textContent =
+            `${fotosCarregadas.size} fotos carregadas`;
+
+        botaoMais.disabled =
+            itens.length < LIMITE_FOTOS_POR_PAGINA;
+
+    } catch (erro) {
+        console.error("Erro na galeria:", erro);
+
+        if (inicial) {
+            galeria.innerHTML =
+                '<div class="mensagem-vazia">Não foi possível carregar a galeria. Verifique as permissões de leitura do Firebase.</div>';
+        }
+    } finally {
+        carregandoFotos = false;
+    }
+}
+
+carregarFotos(true);
+
+$("btn-mais-fotos").addEventListener("click", () => {
+    carregarFotos(false);
+});
+
+/* =====================================================
+   ABRIR FOTO
+===================================================== */
+
+$("galeria").addEventListener("click", async evento => {
+    const botaoAbrir = evento.target.closest("[data-abrir]");
+    const botaoExcluir = evento.target.closest("[data-excluir]");
+
+    if (botaoAbrir) {
+        const id = botaoAbrir.dataset.abrir;
+        await abrirFoto(id);
+    }
+
+    if (botaoExcluir) {
+        const id = botaoExcluir.dataset.excluir;
+
+        abrirConfirmacao(
+            "Excluir fotografia",
+            "Esta fotografia será removida permanentemente. Deseja continuar?",
+            () => solicitarLogin(() => excluirFoto(id))
+        );
+    }
+});
+
+async function abrirFoto(id) {
+    try {
+        const foto = fotosCarregadas.get(id);
+
+        if (foto?.mini) {
+            $("foto-ampliada").src = criarImagemValida(foto.mini);
+        } else {
+            const snapshot = await get(
+                ref(db, `${CAMINHO_MIDIA}/fotos/${id}`)
+            );
+
+            const dados = snapshot.val();
+
+            if (!dados?.jpg) {
+                alert("A imagem original não está disponível.");
+                return;
+            }
+
+            $("foto-ampliada").src = criarImagemValida(dados.jpg);
+        }
+
+        $("modal-foto").classList.add("aberto");
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível abrir a fotografia.");
+    }
+}
+
+$("modal-foto").addEventListener("click", () => {
+    $("modal-foto").classList.remove("aberto");
+});
+
+/* =====================================================
+   AUTENTICAÇÃO ADMINISTRATIVA
+===================================================== */
+
+function solicitarLogin(callback) {
+    acaoAdministrativa = callback;
+    $("admin-senha").value = "";
+    $("modal-login").classList.add("aberto");
+    $("admin-senha").focus();
+}
+
+$("btn-cancelar-login").addEventListener("click", () => {
+    $("modal-login").classList.remove("aberto");
+    acaoAdministrativa = null;
+});
+
+$("btn-confirmar-login").addEventListener("click", async () => {
+    if (loginEmAndamento) return;
+
+    const email = $("admin-email").value.trim();
+    const senha = $("admin-senha").value;
+
+    if (!email || !senha) {
+        alert("Informe o e-mail e a senha.");
+        return;
+    }
+
+    loginEmAndamento = true;
+    $("btn-confirmar-login").disabled = true;
+    $("btn-confirmar-login").textContent = "Verificando...";
+
+    try {
+        const credencial = await signInWithEmailAndPassword(
+            auth,
+            email,
+            senha
+        );
+
+        const uid = credencial.user.uid;
+
+        /*
+         * IMPORTANTE:
+         * O UID administrativo precisa estar autorizado nas regras
+         * do Firebase para excluir fotos e metadados.
+         */
+
+        $("modal-login").classList.remove("aberto");
+
+        const executar = acaoAdministrativa;
+        acaoAdministrativa = null;
+
+        if (executar) {
+            await executar();
+        }
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Falha no acesso administrativo. Confira a senha e as permissões da conta.");
+    } finally {
+        loginEmAndamento = false;
+        $("btn-confirmar-login").disabled = false;
+        $("btn-confirmar-login").textContent = "Entrar";
+
+        if (auth.currentUser) {
+            await signOut(auth).catch(console.error);
+        }
+    }
+});
+
+/* =====================================================
+   EXCLUIR UMA FOTO
+===================================================== */
+
+async function excluirFoto(id) {
+    try {
+        await remove(ref(db, `${CAMINHO_MIDIA}/fotos/${id}`));
+        await remove(ref(db, `${CAMINHO}/fotos/${id}`));
+
+        fotosCarregadas.delete(id);
+
+        await carregarFotos(true);
+
+        alert("Fotografia excluída.");
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível excluir. Verifique se a conta administrativa tem permissão de escrita nos dois caminhos.");
+    }
+}
+
+/* =====================================================
+   LIMPAR GALERIA - MANTER AS 100 MAIS RECENTES
+===================================================== */
+
+$("btn-limpar").addEventListener("click", () => {
+    abrirConfirmacao(
+        "Limpar galeria",
+        "As fotografias antigas serão removidas. As 100 mais recentes serão mantidas. Deseja continuar?",
+        () => solicitarLogin(limparGaleria)
+    );
+});
+
+async function limparGaleria() {
+    try {
+        const snapshot = await get(
+            query(
+                ref(db, `${CAMINHO}/fotos`),
+                orderByKey()
+            )
+        );
+
+        const fotos = [];
+
+        snapshot.forEach(item => {
+            fotos.push(item.key);
+        });
+
+        if (fotos.length <= LIMITE_GALERIA) {
+            alert("A galeria já possui 100 fotos ou menos. Nenhuma foto foi removida.");
+            return;
+        }
+
+        const antigas = fotos.slice(
+            0,
+            fotos.length - LIMITE_GALERIA
+        );
+
+        const atualizacoes = {};
+
+        antigas.forEach(id => {
+            atualizacoes[`${CAMINHO}/fotos/${id}`] = null;
+            atualizacoes[`${CAMINHO_MIDIA}/fotos/${id}`] = null;
+        });
+
+        await update(ref(db), atualizacoes);
+
+        ultimaChaveFoto = null;
+        await carregarFotos(true);
+
+        alert(`${antigas.length} fotografias antigas removidas. As 100 mais recentes foram mantidas.`);
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível limpar a galeria. Verifique as permissões do Firebase.");
+    }
+}
+
+/* =====================================================
+   MODAL DE CONFIRMAÇÃO
+===================================================== */
+
+function abrirConfirmacao(titulo, texto, callback) {
+    $("titulo-confirmacao").textContent = titulo;
+    $("texto-confirmacao").textContent = texto;
+
+    $("modal-confirmacao").classList.add("aberto");
+
+    const botao = $("btn-confirmar-acao");
+
+    botao.onclick = async () => {
+        $("modal-confirmacao").classList.remove("aberto");
+        botao.onclick = null;
+        await callback();
+    };
+}
+
+$("btn-cancelar-acao").addEventListener("click", () => {
+    $("modal-confirmacao").classList.remove("aberto");
+});
+
+/* =====================================================
+   ATUALIZAÇÃO DE STATUS POR TEMPO
+===================================================== */
+
+setInterval(async () => {
+    try {
+        const snapshot = await get(ref(db, `${CAMINHO}/status`));
+        atualizarStatus(snapshot.val() || {});
+    } catch (erro) {
+        console.error(erro);
+    }
+}, 10000);
+
+</script>
+</body>
+</html>

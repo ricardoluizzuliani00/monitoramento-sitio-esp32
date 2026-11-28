@@ -1,0 +1,1965 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Central de Monitoramento - Configurações</title>
+
+    <link rel="icon" type="image/png" href="/icons/logo-sitio-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b0d0f">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Oculta o status duplicado do ESP32 dentro do quadro */
+#status-esp32 {
+    display: none;
+}
+
+/* Remove o espaço e a linha divisória que sobrariam */
+.estado div + div {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+        body {
+            min-height: 100vh;
+            border: 2px solid rgba(199,169,91,.60);
+            border-radius: 22px;
+        }
+
+        .pagina-config {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 20px 60px 8px;
+        }
+
+        .cabecalho-config {
+            display: block;
+            width: 100%;
+            margin: 0 0 22px;
+            padding: 0;
+            background: none;
+            border: 0;
+            overflow: hidden;
+        }
+
+        .cabecalho-config img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .cabecalho-link {
+            display: block;
+            text-decoration: none;
+        }
+
+        .cartao {
+            margin-bottom: 18px;
+            padding: 22px;
+            background: #15191d;
+            border: 1px solid rgba(199,169,91,.65);
+            border-radius: 22px;
+        }
+
+        .cartao h2 {
+            margin: 0 0 6px;
+            color: #f2f2f2;
+            font-size: 18px;
+        }
+
+        .cartao h3 {
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(199,169,91,.25);
+            color: #c7a95b;
+            font-size: 16px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .login-cabecalho {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .login-cabecalho .voltar {
+            grid-column: 1;
+            justify-self: start;
+        }
+
+        .login-cabecalho h2 {
+            grid-column: 2;
+            grid-row: 1;
+            margin: 0;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .voltar {
+            display: inline-block;
+            width: fit-content;
+            padding: 9px 18px;
+            color: #e8bd48;
+            background: transparent;
+            border: 1px solid #c79e27;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .voltar:hover {
+            background: #c7a95b;
+            color: #0b0d0f;
+        }
+
+        .sub {
+            margin: 0;
+            color: #9aa2a9;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        input[type="password"],
+        input[type="time"],
+        select {
+            width: 100%;
+            min-height: 44px;
+            padding: 12px 14px;
+            background: #0b0d0f;
+            color: #f2f2f2;
+            border: 1px solid #343b42;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #c7a95b;
+            box-shadow: 0 0 0 2px rgba(199,169,91,.12);
+        }
+
+        .campo {
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .campo-titulo {
+            display: block;
+            margin-bottom: 7px;
+            color: #d7dce0;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .campo-ajuda {
+            display: block;
+            margin-top: 6px;
+            color: #7f878e;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .interruptor {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 13px 0;
+            color: #d7dce0;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .interruptor input {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            accent-color: #c7a95b;
+        }
+
+        .btn {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px;
+            background: #0f1316;
+            color: #c7a95b;
+            border: 1px solid #45402f;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #c7a95b;
+            color: #111;
+            border-color: #c7a95b;
+        }
+
+        .btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .btn-principal {
+            min-height: 48px;
+            background: #c7a95b;
+            color: #14110a;
+            border-color: #c7a95b;
+            font-size: 14px;
+        }
+
+        .btn-principal:hover:not(:disabled) {
+            background: #dfc477;
+            color: #14110a;
+        }
+
+        .btn-sair {
+            margin-top: 12px;
+            background: transparent;
+            color: #777f86;
+            border-color: #252b31;
+        }
+
+        .leitura {
+            margin: 8px 0 14px;
+            padding: 14px;
+            background: #0d1012;
+            border: 1px solid #252b31;
+            border-radius: 15px;
+            color: #b9c0c6;
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .leitura strong {
+            color: #f2f2f2;
+        }
+
+        .msg {
+            min-height: 18px;
+            margin-top: 9px;
+            color: #b9c0c6;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .msg:empty {
+            display: none;
+        }
+
+        .msg.erro {
+            color: #e06c6c;
+        }
+
+        .msg.ok {
+            color: #5fbf7a;
+        }
+
+        .msg.aviso {
+            color: #d9b85a;
+        }
+
+        .estado {
+            margin-bottom: 18px;
+            padding: 16px 20px;
+            background: #15191d;
+            border: 1px solid rgba(199,169,91,.65);
+            border-radius: 18px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        .estado div + div {
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px solid #252b31;
+        }
+
+        .rodape-config {
+            height: 150px;
+            margin-top: 8px;
+            background: url("icons/footer-sitio.png") center / cover no-repeat;
+            opacity: .55;
+            border-radius: 18px;
+        }
+
+        .aviso-voz {
+            padding: 13px;
+            margin-bottom: 16px;
+            background: #0d1012;
+            border: 1px solid #343b42;
+            border-radius: 13px;
+            color: #c7a95b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (min-width: 701px) {
+            .pagina-config {
+                width: calc(100% - 160px);
+                max-width: 760px;
+                padding: 20px 20px 8px;
+            }
+
+            .rodape-config {
+                width: calc(100% - 160px);
+                max-width: 760px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        @media (min-width: 1100px) {
+            .pagina-config,
+            .rodape-config {
+                max-width: 900px;
+            }
+
+            .opcoes-grid {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 0 20px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                border-radius: 16px;
+            }
+
+            .pagina-config {
+                padding:
+                    calc(16px + env(safe-area-inset-top,0px))
+                    14px
+                    calc(28px + env(safe-area-inset-bottom,0px));
+            }
+
+            .cabecalho-config {
+                margin-bottom: 16px;
+            }
+
+            .cartao {
+                padding: 18px;
+                border-radius: 18px;
+            }
+
+            .login-cabecalho h2 {
+                font-size: 15px;
+            }
+
+            .login-cabecalho .voltar {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .rodape-config {
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .login-cabecalho h2 {
+                font-size: 13px;
+            }
+
+            .login-cabecalho .voltar {
+                padding: 7px 8px;
+                font-size: 11px;
+            }
+        }
+    
+        /* =========================================
+           BARRA SUPERIOR DA TELA DE CONFIGURAÇÕES
+           VOLTAR | TÍTULO | SELO ESP32
+        ========================================= */
+
+        .barra-topo {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 18px;
+        }
+
+        .barra-topo .voltar {
+            justify-self: start;
+            margin: 0;
+        }
+
+        .barra-topo h2 {
+            margin: 0;
+            color: #f2f2f2;
+            font-size: 17px;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .selo-esp32 {
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            color: #f2f2f2;
+            background: transparent;
+            border: 1px solid #343b42;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        .selo-esp32 i {
+            width: 11px;
+            height: 11px;
+            flex-shrink: 0;
+            background: #777f86;
+            border-radius: 50%;
+        }
+
+        .selo-esp32.on i {
+            background: #22c55e;
+            box-shadow: 0 0 6px rgba(34,197,94,.8);
+        }
+
+        .selo-esp32.off i {
+            background: #e06c6c;
+        }
+
+        @media (max-width: 700px) {
+            .barra-topo {
+                gap: 8px;
+            }
+
+            .barra-topo h2 {
+                font-size: 14px;
+            }
+
+            .barra-topo .voltar {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .selo-esp32 {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .selo-esp32 .rot {
+                display: none;
+            }
+        }
+
+        /* Horários, brilho e blocos desativados */
+        input[type="time"] {
+            color-scheme: dark;
+        }
+
+        .linha-horarios {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .linha-horarios .campo {
+            margin-bottom: 8px;
+        }
+
+        .faixa-brilho {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .faixa-brilho input[type="range"] {
+            flex: 1;
+            min-width: 0;
+            height: 30px;
+            accent-color: #c7a95b;
+        }
+
+        .faixa-brilho output {
+            min-width: 34px;
+            padding: 6px 8px;
+            background: #0b0d0f;
+            color: #e8bd48;
+            border: 1px solid #343b42;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .bloco-desativado {
+            opacity: .4;
+            pointer-events: none;
+        }
+
+        .cartao h3 + .campo-ajuda {
+            margin-top: -6px;
+            margin-bottom: 12px;
+        }
+    
+        /* =========================================
+           BOTOES MENORES: Entrar, e Salvar + Sair lado a lado
+        ========================================= */
+
+        #btn-entrar {
+            display: block;
+            width: 100%;
+            max-width: 180px;
+            min-height: 40px;
+            padding: 9px 14px;
+            margin: 14px auto 0;
+            font-size: 13px;
+        }
+
+        .acoes-config {
+            display: flex;
+            gap: 10px;
+            max-width: 420px;
+            margin: 16px auto 0;
+        }
+
+        .acoes-config .btn {
+            flex: 1;
+            width: auto;
+            min-height: 40px;
+            padding: 9px 12px;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .acoes-config + .msg {
+            text-align: center;
+        }
+
+        /* Três botões na linha de ações (Salvar, Histórico, Sair) */
+        .acoes-config {
+            max-width: 620px;
+            flex-wrap: wrap;
+        }
+
+        .acoes-config .btn {
+            min-width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="pagina-config">
+
+    <a class="cabecalho-link" href="index.html"
+       aria-label="Voltar ao painel do Sítio 4 Irmãos">
+        <header class="cabecalho-config">
+            <img src="icons/cabecalho-sitio.png" alt="Sítio 4 Irmãos">
+        </header>
+    </a>
+
+    <!-- LOGIN -->
+    <section id="tela-login" class="cartao">
+
+        <div class="login-cabecalho">
+            <a class="voltar" href="index.html">← Voltar</a>
+            <h2>🔒 Acesso do administrador</h2>
+        </div>
+
+        <p class="sub" style="margin:6px 0 16px;text-align:center">
+            Configurações da Central de Monitoramento.
+        </p>
+
+        <input type="password" id="login-senha"
+               placeholder="Senha de administrador"
+               autocomplete="current-password">
+
+        <div id="login-msg" class="msg"></div>
+
+        <button type="button" id="btn-entrar"
+                class="btn btn-principal">
+            Entrar
+        </button>
+
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section id="tela-config" hidden>
+
+            <!-- BARRA SUPERIOR -->
+            <div class="barra-topo">
+                <a class="voltar" href="index.html">← Voltar</a>
+                <h2>Configurações da Central de Monitoramento</h2>
+                <span class="selo-esp32" id="selo-esp32" aria-live="polite">
+                    <i></i><span><span class="rot">ESP32 </span><span id="selo-esp32-txt">AGUARDANDO</span></span>
+                </span>
+            </div>
+
+       
+
+        <!-- APRESENTAÇÃO AUTOMÁTICA -->
+        <section class="cartao">
+
+            <h3>🖥️ Apresentação automática no display</h3>
+
+            <label class="interruptor">
+                <input type="checkbox" id="ronda-ativa">
+                Ativar apresentação automática
+            </label>
+
+            <p class="campo-ajuda">
+                A Central apresentará os dados selecionados no display,
+                sem emitir anúncios falados. A voz continua funcionando
+                somente quando você apertar o botão e fizer uma pergunta.
+            </p>
+
+            <label class="campo" style="margin-top:18px">
+                <span class="campo-titulo">Intervalo entre apresentações</span>
+
+                <select id="intervalo">
+                    <option value="1">1 minuto</option>
+                    <option value="2">2 minutos</option>
+                    <option value="5">5 minutos</option>
+                    <option value="10">10 minutos</option>
+                    <option value="15">15 minutos</option>
+                    <option value="30">30 minutos</option>
+                </select>
+
+                <span class="campo-ajuda">
+                    Define o intervalo entre rodadas de apresentação
+                    dos dados do Sítio no display.
+                </span>
+            </label>
+
+            <div id="bloco-itens">
+
+                <span class="campo-titulo" style="margin-top:20px">
+                    💧 Caixas d'água
+                </span>
+
+                <div class="opcoes-grid">
+                    <label class="interruptor">
+                        <input type="checkbox" id="caixa1"> Caixa 1
+                    </label>
+                    <label class="interruptor">
+                        <input type="checkbox" id="caixa2"> Caixa 2
+                    </label>
+                    <label class="interruptor">
+                        <input type="checkbox" id="caixa_principal"> Caixa Principal
+                    </label>
+                </div>
+
+                <span class="campo-titulo" style="margin-top:20px">
+                    🌤️ Clima e chuva
+                </span>
+
+                <div class="opcoes-grid">
+                    <label class="interruptor">
+                        <input type="checkbox" id="temperatura"> Temperatura do Sítio
+                    </label>
+                    <label class="interruptor">
+                        <input type="checkbox" id="umidade"> Umidade do Sítio
+                    </label>
+                    <label class="interruptor">
+                        <input type="checkbox" id="pressao"> Pressão atmosférica
+                    </label>
+                    <label class="interruptor">
+                        <input type="checkbox" id="chuva"> Condição da chuva
+                    </label>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- REPOUSO -->
+        <section class="cartao">
+
+            <h3>🌙 Repouso do display</h3>
+
+            <label class="interruptor">
+                <input type="checkbox" id="repouso-ativado">
+                Ativar repouso automático
+            </label>
+
+            <div class="linha-horarios" style="margin-top:14px">
+
+                <label class="campo">
+                    <span class="campo-titulo">Entrar em repouso às</span>
+                    <input type="time" id="repouso-inicio" value="00:00" required>
+                </label>
+
+                <label class="campo">
+                    <span class="campo-titulo">Sair do repouso às</span>
+                    <input type="time" id="repouso-fim" value="08:00" required>
+                </label>
+
+            </div>
+
+            <span class="campo-ajuda">
+                Usa o relógio da própria Central (horário de Brasília).
+                Pode atravessar a meia-noite, por exemplo 22:00 até 06:00.
+                Botão, microfone e voz continuam funcionando durante o repouso.
+                Estes horários também definem a faixa “noite” do brilho automático.
+            </span>
+
+        </section>
+
+        <!-- BRILHO -->
+        <section class="cartao">
+
+            <h3>🔆 Brilho do display</h3>
+
+            <label class="interruptor">
+                <input type="checkbox" id="brilho-auto">
+                Brilho automático (por horário)
+            </label>
+
+            <div id="grupo-brilho-auto" style="margin-top:14px">
+
+                <label class="campo">
+                    <span class="campo-titulo">Brilho durante o dia</span>
+                    <div class="faixa-brilho">
+                        <input type="range" id="brilho-dia" min="0" max="15" step="1" value="12">
+                        <output id="brilho-dia-val" for="brilho-dia">12</output>
+                    </div>
+                </label>
+
+                <label class="campo">
+                    <span class="campo-titulo">Brilho durante a noite</span>
+                    <div class="faixa-brilho">
+                        <input type="range" id="brilho-noite" min="0" max="15" step="1" value="2">
+                        <output id="brilho-noite-val" for="brilho-noite">2</output>
+                    </div>
+                </label>
+
+                <span class="campo-ajuda">
+                    Noite: do horário de entrar em repouso até o de sair.
+                    Dia: o restante do tempo.
+                </span>
+
+            </div>
+
+            <div id="grupo-brilho-fixo" style="margin-top:14px" hidden>
+
+                <label class="campo">
+                    <span class="campo-titulo">Brilho fixo</span>
+                    <div class="faixa-brilho">
+                        <input type="range" id="brilho-fixo" min="0" max="15" step="1" value="12">
+                        <output id="brilho-fixo-val" for="brilho-fixo">12</output>
+                    </div>
+                </label>
+
+                <span class="campo-ajuda">
+                    O mesmo brilho o tempo todo, dia e noite.
+                </span>
+
+            </div>
+
+            <span class="campo-ajuda" style="margin-top:12px">
+                Escala do MAX7219: 0 (mais fraco) a 15 (mais forte).
+                A mudança é aplicada sem reiniciar a Central.
+            </span>
+
+        </section>
+
+        <section class="cartao">
+
+            <h3>ℹ️ Sobre o funcionamento</h3>
+
+            <div class="aviso-voz">
+                🔊 A apresentação automática será somente visual.
+                A Central não falará informações espontaneamente.
+                As respostas por voz continuam sob comando do botão físico.
+            </div>
+
+            <div class="leitura">
+                <strong>Identificação dos dados</strong><br>
+                Os valores são apresentados com seus nomes,
+                por exemplo: UMIDADE SÍTIO e depois o valor em porcentagem.
+            </div>
+
+        </section>
+
+         <div class="estado">
+            <div id="status-esp32">⚪ ESP32: aguardando...</div>
+            <div id="status-config">⚪ Carregando configurações...</div>
+        </div>
+
+        <!-- SALVAR E SAIR -->
+        <div class="acoes-config">
+            <button type="button" id="btn-salvar" class="btn btn-principal">
+            💾 Salvar configurações
+        </button>
+            <button type="button" id="btn-historico" class="btn">
+                📜 Histórico de alterações
+            </button>
+                <button type="button" id="btn-sair" class="btn btn-sair">
+            Sair
+        </button>
+        </div>
+
+        <div id="salvar-msg" class="msg"></div>
+
+    </section>
+
+    <footer class="rodape-config"></footer>
+
+</main>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    update,
+    push,
+    remove,
+    get
+} from
+"https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+import {
+    initializeAuth,
+    inMemoryPersistence,
+    signInWithEmailAndPassword,
+    signOut
+} from
+"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+
+/* FIREBASE */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAVZ54IvjMVxydNMszFw06oFEfcRAtDbB0",
+    authDomain: "sitio-4-irmaos.firebaseapp.com",
+    databaseURL: "https://sitio-4-irmaos-default-rtdb.firebaseio.com",
+    projectId: "sitio-4-irmaos",
+    storageBucket: "sitio-4-irmaos.firebasestorage.app",
+    messagingSenderId: "638501718411",
+    appId: "1:638501718411:web:66ac7d32da48f5f85b078e"
+};
+
+const ADMIN_EMAIL = "rlz_ri@hotmail.com";
+
+const app = initializeApp(firebaseConfig, "firebaseCentralConfigPage");
+
+const auth = initializeAuth(app, {
+    persistence: inMemoryPersistence
+});
+
+const db = getDatabase(app);
+
+
+/* CAMINHOS EXCLUSIVOS DA CENTRAL */
+
+const PATH_CONFIG = "configuracoes_central";
+const PATH_APLICADA = "sistema/configuracoes_central_aplicada";
+const PATH_HEARTBEAT = "sistema/esp32";
+
+const INTERVALOS_VALIDOS = [1, 2, 5, 10, 15, 30];
+const REGEX_HORA = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
+
+
+/* PADRÕES (iguais aos do firmware) */
+
+const PADRAO = {
+    display: {
+        ronda_ativa: true,
+        intervalo_minutos: 10,
+        mostrar_caixa1: true,
+        mostrar_caixa2: true,
+        mostrar_caixa_principal: true,
+        mostrar_temperatura: true,
+        mostrar_umidade: true,
+        mostrar_pressao: true,
+        mostrar_chuva: true,
+        repouso: {
+            ativado: true,
+            inicio: "00:00",
+            fim: "08:00"
+        },
+        brilho: {
+            automatico: true,
+            dia: 12,
+            noite: 2,
+            fixo: 12
+        }
+    }
+};
+
+
+/* ELEMENTOS */
+
+const telaLogin = document.querySelector("#tela-login");
+const telaConfig = document.querySelector("#tela-config");
+
+const campoSenha = document.querySelector("#login-senha");
+
+const btnEntrar = document.querySelector("#btn-entrar");
+const btnSalvar = document.querySelector("#btn-salvar");
+const btnSair = document.querySelector("#btn-sair");
+
+const loginMsg = document.querySelector("#login-msg");
+const salvarMsg = document.querySelector("#salvar-msg");
+
+const statusEsp32 = document.querySelector("#status-esp32");
+const statusConfig = document.querySelector("#status-config");
+
+
+/* ESTADO */
+
+let configuracaoSalva = null;
+let configuracaoAplicada = null;
+let timestampEsp32 = null;
+
+let formularioAlterado = false;
+let listeners = [];
+let intervaloTela = null;
+
+
+/* FUNÇÕES AUXILIARES */
+
+function mensagem(elemento, texto, tipo = "") {
+    elemento.textContent = texto;
+    elemento.className = "msg" + (tipo ? " " + tipo : "");
+}
+
+function paraMs(valor) {
+    if (valor === null || valor === undefined) return null;
+
+    const numero = Number(valor);
+
+    if (!Number.isFinite(numero) || numero <= 0) return null;
+
+    return numero < 1000000000000
+        ? numero * 1000
+        : numero;
+}
+
+function ler(id) {
+    return document.getElementById(id);
+}
+
+function valorCheckbox(id) {
+    return ler(id).checked;
+}
+
+function brilhoValido(valor, padrao) {
+    const n = Number(valor);
+
+    if (!Number.isInteger(n) || n < 0 || n > 15) return padrao;
+
+    return n;
+}
+
+function horaValida(valor, padrao) {
+    return typeof valor === "string" && REGEX_HORA.test(valor)
+        ? valor
+        : padrao;
+}
+
+function numeroBrilho(id) {
+    return Math.min(15, Math.max(0, parseInt(ler(id).value, 10) || 0));
+}
+
+
+/* FORMULÁRIO */
+
+function atualizarVisibilidade() {
+
+    const rondaAtiva = valorCheckbox("ronda-ativa");
+    const auto = valorCheckbox("brilho-auto");
+
+    ler("bloco-itens").classList.toggle("bloco-desativado", !rondaAtiva);
+    ler("intervalo").disabled = !rondaAtiva;
+
+    ler("grupo-brilho-auto").hidden = !auto;
+    ler("grupo-brilho-fixo").hidden = auto;
+
+    ["dia", "noite", "fixo"].forEach(nome => {
+        ler("brilho-" + nome + "-val").textContent =
+            ler("brilho-" + nome).value;
+    });
+
+}
+
+
+function lerFormulario() {
+
+    return {
+        display: {
+            ronda_ativa: valorCheckbox("ronda-ativa"),
+
+            intervalo_minutos: Number(ler("intervalo").value),
+
+            mostrar_caixa1: valorCheckbox("caixa1"),
+            mostrar_caixa2: valorCheckbox("caixa2"),
+            mostrar_caixa_principal: valorCheckbox("caixa_principal"),
+
+            mostrar_temperatura: valorCheckbox("temperatura"),
+            mostrar_umidade: valorCheckbox("umidade"),
+            mostrar_pressao: valorCheckbox("pressao"),
+            mostrar_chuva: valorCheckbox("chuva"),
+
+            repouso: {
+                ativado: valorCheckbox("repouso-ativado"),
+                inicio: ler("repouso-inicio").value,
+                fim: ler("repouso-fim").value
+            },
+
+            brilho: {
+                automatico: valorCheckbox("brilho-auto"),
+                dia: numeroBrilho("brilho-dia"),
+                noite: numeroBrilho("brilho-noite"),
+                fixo: numeroBrilho("brilho-fixo")
+            }
+        }
+    };
+
+}
+
+
+function preencherFormulario(dados) {
+
+    const d = dados && dados.display
+        ? dados.display
+        : PADRAO.display;
+
+    const p = PADRAO.display;
+
+    const repouso = d.repouso || {};
+    const brilho = d.brilho || {};
+
+    ler("ronda-ativa").checked = d.ronda_ativa !== false;
+
+    const intervalo = Number(d.intervalo_minutos || p.intervalo_minutos);
+
+    ler("intervalo").value =
+        INTERVALOS_VALIDOS.includes(intervalo)
+            ? String(intervalo)
+            : String(p.intervalo_minutos);
+
+    ler("caixa1").checked = d.mostrar_caixa1 !== false;
+    ler("caixa2").checked = d.mostrar_caixa2 !== false;
+    ler("caixa_principal").checked = d.mostrar_caixa_principal !== false;
+
+    ler("temperatura").checked = d.mostrar_temperatura !== false;
+    ler("umidade").checked = d.mostrar_umidade !== false;
+    ler("pressao").checked = d.mostrar_pressao !== false;
+    ler("chuva").checked = d.mostrar_chuva !== false;
+
+    ler("repouso-ativado").checked = repouso.ativado !== false;
+    ler("repouso-inicio").value = horaValida(repouso.inicio, p.repouso.inicio);
+    ler("repouso-fim").value = horaValida(repouso.fim, p.repouso.fim);
+
+    ler("brilho-auto").checked = brilho.automatico !== false;
+    ler("brilho-dia").value = brilhoValido(brilho.dia, p.brilho.dia);
+    ler("brilho-noite").value = brilhoValido(brilho.noite, p.brilho.noite);
+    ler("brilho-fixo").value = brilhoValido(brilho.fixo, p.brilho.fixo);
+
+    atualizarVisibilidade();
+
+}
+
+
+function atualizarFormularioSeLimpo() {
+
+    if (formularioAlterado) return;
+
+    preencherFormulario(configuracaoSalva || PADRAO);
+
+}
+
+
+/* STATUS */
+
+function formatarData(valor) {
+
+    const ms = paraMs(valor);
+
+    return ms ? new Date(ms).toLocaleString("pt-BR") : "";
+
+}
+
+
+function atualizarStatus() {
+
+    const online =
+        timestampEsp32 !== null &&
+        Math.abs(Date.now() - timestampEsp32) <= 45000;
+
+    statusEsp32.textContent = online
+        ? "🟢 ESP32 online"
+        : "🔴 ESP32 offline ou sem heartbeat recente";
+
+
+    if (!configuracaoSalva || !configuracaoSalva.atualizado_em) {
+
+        statusConfig.textContent =
+            "⚪ Configurações ainda não foram enviadas por esta página.";
+
+        return;
+    }
+
+    const versaoSalva = Number(configuracaoSalva.atualizado_em);
+
+    const versaoAplicada = configuracaoAplicada
+        ? Number(configuracaoAplicada.atualizado_em)
+        : null;
+
+    if (versaoAplicada === versaoSalva) {
+
+        const quando = formatarData(
+            configuracaoAplicada.aplicado_em ?? configuracaoAplicada.timestamp
+        );
+
+        statusConfig.textContent =
+            "✅ A Central confirmou a aplicação das configurações." +
+            (quando ? " (" + quando + ")" : "");
+
+    } else {
+
+        statusConfig.textContent =
+            "⏳ Configurações salvas em " +
+            formatarData(versaoSalva) +
+            ". Aguardando confirmação da Central.";
+
+    }
+
+}
+
+
+/* SALVAR */
+
+function validar(d) {
+
+    if (!INTERVALOS_VALIDOS.includes(d.intervalo_minutos)) {
+        return "Intervalo inválido.";
+    }
+
+    const selecionados = [
+        d.mostrar_caixa1,
+        d.mostrar_caixa2,
+        d.mostrar_caixa_principal,
+        d.mostrar_temperatura,
+        d.mostrar_umidade,
+        d.mostrar_pressao,
+        d.mostrar_chuva
+    ].filter(Boolean).length;
+
+    if (d.ronda_ativa && selecionados === 0) {
+        return "Selecione pelo menos uma informação para apresentar.";
+    }
+
+    if (!REGEX_HORA.test(d.repouso.inicio) || !REGEX_HORA.test(d.repouso.fim)) {
+        return "Preencha os dois horários do repouso.";
+    }
+
+    if (d.repouso.inicio === d.repouso.fim) {
+        return "Os horários de entrar e sair do repouso não podem ser iguais.";
+    }
+
+    const b = d.brilho;
+
+    for (const v of [b.dia, b.noite, b.fixo]) {
+        if (!Number.isInteger(v) || v < 0 || v > 15) {
+            return "O brilho deve estar entre 0 e 15.";
+        }
+    }
+
+    return null;
+
+}
+
+
+/* HISTÓRICO DE ALTERAÇÕES (Central de Monitoramento) */
+
+const PATH_HISTORICO = "historico_alteracoes/central";
+const MODULO_HISTORICO = "Central de Monitoramento";
+
+const SIM_NAO = { on: "Sim", off: "Não" };
+
+const CAMPOS_HISTORICO = [
+    { nome: "Apresentação automática", ler: d => d.ronda_ativa, on: "Ativada", off: "Desativada" },
+    { nome: "Intervalo entre apresentações", ler: d => d.intervalo_minutos, sufixo: " min" },
+
+    { nome: "Exibir Caixa 1", ler: d => d.mostrar_caixa1, ...SIM_NAO },
+    { nome: "Exibir Caixa 2", ler: d => d.mostrar_caixa2, ...SIM_NAO },
+    { nome: "Exibir Caixa Principal", ler: d => d.mostrar_caixa_principal, ...SIM_NAO },
+
+    { nome: "Exibir Temperatura do Sítio", ler: d => d.mostrar_temperatura, ...SIM_NAO },
+    { nome: "Exibir Umidade do Sítio", ler: d => d.mostrar_umidade, ...SIM_NAO },
+    { nome: "Exibir Pressão atmosférica", ler: d => d.mostrar_pressao, ...SIM_NAO },
+    { nome: "Exibir Condição da chuva", ler: d => d.mostrar_chuva, ...SIM_NAO },
+
+    { nome: "Repouso automático", ler: d => d.repouso.ativado, on: "Ativado", off: "Desativado" },
+    { nome: "Repouso - entrar às", ler: d => d.repouso.inicio },
+    { nome: "Repouso - sair às", ler: d => d.repouso.fim },
+
+    { nome: "Brilho automático", ler: d => d.brilho.automatico, on: "Ativado", off: "Desativado" },
+    { nome: "Brilho durante o dia", ler: d => d.brilho.dia },
+    { nome: "Brilho durante a noite", ler: d => d.brilho.noite },
+    { nome: "Brilho fixo", ler: d => d.brilho.fixo }
+];
+
+
+
+function escaparHtml(texto) {
+
+    return String(texto ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+    }[c]));
+
+}
+
+
+/* Mesma normalização usada ao preencher o formulário:
+   o "valor anterior" é exatamente o que a tela mostrava antes de salvar. */
+function normalizarDisplay(dados) {
+
+    const d = dados && dados.display
+        ? dados.display
+        : PADRAO.display;
+
+    const p = PADRAO.display;
+
+    const repouso = d.repouso || {};
+    const brilho = d.brilho || {};
+
+    const intervalo = Number(d.intervalo_minutos || p.intervalo_minutos);
+
+    return {
+        ronda_ativa: d.ronda_ativa !== false,
+
+        intervalo_minutos: INTERVALOS_VALIDOS.includes(intervalo)
+            ? intervalo
+            : p.intervalo_minutos,
+
+        mostrar_caixa1: d.mostrar_caixa1 !== false,
+        mostrar_caixa2: d.mostrar_caixa2 !== false,
+        mostrar_caixa_principal: d.mostrar_caixa_principal !== false,
+
+        mostrar_temperatura: d.mostrar_temperatura !== false,
+        mostrar_umidade: d.mostrar_umidade !== false,
+        mostrar_pressao: d.mostrar_pressao !== false,
+        mostrar_chuva: d.mostrar_chuva !== false,
+
+        repouso: {
+            ativado: repouso.ativado !== false,
+            inicio: horaValida(repouso.inicio, p.repouso.inicio),
+            fim: horaValida(repouso.fim, p.repouso.fim)
+        },
+
+        brilho: {
+            automatico: brilho.automatico !== false,
+            dia: brilhoValido(brilho.dia, p.brilho.dia),
+            noite: brilhoValido(brilho.noite, p.brilho.noite),
+            fixo: brilhoValido(brilho.fixo, p.brilho.fixo)
+        }
+    };
+
+}
+
+
+function textoValorHistorico(campo, valor) {
+
+    if (typeof valor === "boolean") {
+        return valor ? campo.on : campo.off;
+    }
+
+    return `${valor}${campo.sufixo || ""}`;
+
+}
+
+
+/* Compara antes x depois e devolve somente o que mudou. */
+function detectarAlteracoes(antes, depois) {
+
+    const lista = [];
+
+    CAMPOS_HISTORICO.forEach(campo => {
+
+        const a = campo.ler(antes);
+        const d = campo.ler(depois);
+
+        if (a !== d) {
+
+            lista.push({
+                configuracao: campo.nome,
+                anterior: textoValorHistorico(campo, a),
+                novo: textoValorHistorico(campo, d)
+            });
+
+        }
+
+    });
+
+    return lista;
+
+}
+
+
+/* Grava os registros em uma única operação. */
+async function registrarHistorico(alteracoes) {
+
+    if (!alteracoes.length) {
+        return true;
+    }
+
+    const agora = Math.floor(Date.now() / 1000);
+
+    const lote = {};
+
+    alteracoes.forEach(item => {
+
+        const chave = push(ref(db, PATH_HISTORICO)).key;
+
+        lote[chave] = {
+            timestamp: agora,
+            modulo: MODULO_HISTORICO,
+            configuracao: item.configuracao,
+            anterior: item.anterior,
+            novo: item.novo
+        };
+
+    });
+
+    try {
+
+        await update(ref(db, PATH_HISTORICO), lote);
+
+        return true;
+
+    } catch (erro) {
+
+        console.error("Erro ao registrar histórico:", erro);
+
+        return false;
+
+    }
+
+}
+
+
+const ARQUIVO_HISTORICO = "central";
+
+const btnHistorico = document.querySelector("#btn-historico");
+
+
+function carregarScriptExterno(url) {
+
+    return new Promise((resolve, reject) => {
+
+        const tag = document.createElement("script");
+
+        tag.src = url;
+        tag.onload = resolve;
+        tag.onerror = () => reject(new Error("Falha ao carregar " + url));
+
+        document.head.appendChild(tag);
+
+    });
+
+}
+
+
+async function garantirBibliotecasPdf() {
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        await carregarScriptExterno(
+            "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+        );
+    }
+
+    if (typeof window.jspdf.jsPDF.API.autoTable !== "function") {
+        await carregarScriptExterno(
+            "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"
+        );
+    }
+
+}
+
+
+/* Mesmo cabeçalho do relatório de clima; se não carregar, segue sem imagem. */
+function carregarImagemHistorico(caminho) {
+
+    return fetch(caminho)
+        .then(resposta => {
+            if (!resposta.ok) throw new Error("sem imagem");
+            return resposta.blob();
+        })
+        .then(blob => new Promise((resolve, reject) => {
+            const leitor = new FileReader();
+            leitor.onload = () => resolve(leitor.result);
+            leitor.onerror = reject;
+            leitor.readAsDataURL(blob);
+        }))
+        .catch(() => null);
+
+}
+
+
+async function buscarHistoricoCompleto() {
+
+    const snapshot = await get(ref(db, PATH_HISTORICO));
+
+    const itens = [];
+
+    snapshot.forEach(filho => {
+
+        const v = filho.val();
+
+        if (v && typeof v === "object") {
+            itens.push(v);
+        }
+
+    });
+
+    itens.sort(
+        (a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0)
+    );
+
+    return itens;
+
+}
+
+
+async function limparHistorico() {
+
+    try {
+
+        await remove(ref(db, PATH_HISTORICO));
+
+        mensagem(salvarMsg, "✅ Histórico apagado: " + MODULO_HISTORICO + ".", "ok");
+
+    } catch (erro) {
+
+        console.error("Erro ao limpar histórico:", erro);
+
+        const semPermissao = String((erro && erro.message) || "")
+            .includes("PERMISSION_DENIED");
+
+        mensagem(
+            salvarMsg,
+            semPermissao
+                ? "Sem permissão para apagar. Confira as regras do Firebase (nó /historico_alteracoes)."
+                : "Falha ao apagar o histórico. Tente novamente.",
+            "erro"
+        );
+
+    }
+
+}
+
+
+async function gerarPdfHistorico() {
+
+    const textoOriginal = btnHistorico.textContent;
+
+    btnHistorico.disabled = true;
+    btnHistorico.textContent = "Gerando PDF...";
+
+    try {
+
+        const [itens] = await Promise.all([
+            buscarHistoricoCompleto(),
+            garantirBibliotecasPdf()
+        ]);
+
+        if (!itens.length) {
+
+            mensagem(salvarMsg, "Nenhuma alteração registrada ainda.", "aviso");
+
+            return;
+
+        }
+
+        const cabecalho = await carregarImagemHistorico("icons/cabecalho-sitio.png");
+
+        const { jsPDF } = window.jspdf;
+
+        const doc = new jsPDF({
+            orientation: "portrait",
+            unit: "mm",
+            format: "a4"
+        });
+
+        const largura = doc.internal.pageSize.getWidth();
+        const altura = doc.internal.pageSize.getHeight();
+
+        if (cabecalho) {
+
+            try {
+                doc.addImage(cabecalho, "PNG", 0, 0, largura, 45.5);
+            } catch (erro) {
+                console.warn("Cabeçalho não adicionado ao PDF:", erro);
+            }
+
+        }
+
+        doc.setFillColor(255, 255, 255);
+        doc.rect(0, 45.5, largura, 19, "F");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(15);
+        doc.setTextColor(38, 45, 52);
+        doc.text("Histórico de Alterações das Configurações", 14, 56.5);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(105, 112, 119);
+        doc.text(MODULO_HISTORICO, largura - 14, 56.5, { align: "right" });
+
+        doc.setDrawColor(199, 169, 91);
+        doc.setLineWidth(0.7);
+        doc.line(14, 62, largura - 14, 62);
+
+        doc.autoTable({
+            startY: 68,
+            head: [["Data e hora", "Configuração", "Valor anterior", "Novo valor"]],
+            body: itens.map(item => [
+                new Date(Number(item.timestamp) * 1000).toLocaleString("pt-BR"),
+                String(item.configuracao ?? "-"),
+                String(item.anterior ?? "-"),
+                String(item.novo ?? "-")
+            ]),
+            theme: "grid",
+            styles: {
+                fontSize: 7,
+                cellPadding: 1.4,
+                lineWidth: 0.08,
+                valign: "middle",
+                overflow: "linebreak"
+            },
+            headStyles: {
+                fontSize: 7.2,
+                fillColor: [31, 36, 41],
+                textColor: [239, 195, 83],
+                fontStyle: "bold"
+            },
+            alternateRowStyles: { fillColor: [247, 247, 247] },
+            columnStyles: {
+                0: { cellWidth: 38 },
+                1: { cellWidth: 68 },
+                2: { cellWidth: 38 },
+                3: { cellWidth: 38 }
+            },
+            margin: { left: 14, right: 14, top: 14, bottom: 16 },
+            rowPageBreak: "avoid",
+            showHead: "everyPage"
+        });
+
+        const totalPaginas = doc.internal.getNumberOfPages();
+        const geradoEm = new Date().toLocaleString("pt-BR");
+
+        for (let pagina = 1; pagina <= totalPaginas; pagina++) {
+
+            doc.setPage(pagina);
+            doc.setDrawColor(199, 169, 91);
+            doc.setLineWidth(0.25);
+            doc.line(14, altura - 13, largura - 14, altura - 13);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(6.5);
+            doc.setTextColor(110);
+            doc.text("Gerado em " + geradoEm, 14, altura - 7);
+            doc.text(
+                "Página " + pagina + " de " + totalPaginas,
+                largura - 14,
+                altura - 7,
+                { align: "right" }
+            );
+
+        }
+
+        const hoje = new Date()
+            .toLocaleDateString("pt-BR")
+            .replaceAll("/", "-");
+
+        doc.save(`historico-alteracoes-${ARQUIVO_HISTORICO}-${hoje}.pdf`);
+
+        mensagem(salvarMsg, "✅ PDF do histórico gerado.", "ok");
+
+
+    } catch (erro) {
+
+        console.error("Erro ao gerar PDF do histórico:", erro);
+
+        const semPermissao = String((erro && erro.message) || "")
+            .includes("PERMISSION_DENIED");
+
+        mensagem(
+            salvarMsg,
+            semPermissao
+                ? "Sem permissão para ler o histórico. Confira as regras do Firebase (nó /historico_alteracoes)."
+                : "Não foi possível gerar o PDF do histórico. Verifique a conexão e tente novamente.",
+            "erro"
+        );
+
+    } finally {
+
+        btnHistorico.disabled = false;
+        btnHistorico.textContent = textoOriginal;
+
+    }
+
+}
+
+
+
+async function salvar() {
+
+    const dados = lerFormulario();
+
+    const erroValidacao = validar(dados.display);
+
+    if (erroValidacao) {
+        mensagem(salvarMsg, erroValidacao, "erro");
+        return;
+    }
+
+    btnSalvar.disabled = true;
+    mensagem(salvarMsg, "Salvando configurações...");
+
+    const anterior = Number(configuracaoSalva?.atualizado_em) || 0;
+
+    /* sempre maior que a versão anterior, mesmo com relógio do celular atrasado */
+    const agora = Math.max(Math.floor(Date.now() / 1000), anterior + 1);
+
+    try {
+
+        const antes = normalizarDisplay(configuracaoSalva);
+
+        await update(ref(db, PATH_CONFIG), {
+            display: dados.display,
+            atualizado_em: agora
+        });
+
+        formularioAlterado = false;
+
+        const historicoOk = await registrarHistorico(
+            detectarAlteracoes(antes, normalizarDisplay(dados))
+        );
+
+        mensagem(
+            salvarMsg,
+            historicoOk
+                ? "✅ Configurações salvas no Firebase. Aguardando a Central aplicar."
+                : "✅ Configurações salvas, mas o histórico não pôde ser registrado. Confira as regras do nó /historico_alteracoes.",
+            historicoOk ? "ok" : "aviso"
+        );
+
+    } catch (erro) {
+
+        console.error("Erro ao salvar:", erro);
+
+        const textoErro = String(erro?.message || "");
+
+        mensagem(
+            salvarMsg,
+            textoErro.includes("PERMISSION_DENIED")
+                ? "❌ Sem permissão para gravar. Confira as regras do Firebase para /configuracoes_central."
+                : "❌ Falha ao salvar. Verifique a conexão e tente novamente.",
+            "erro"
+        );
+
+    } finally {
+
+        btnSalvar.disabled = false;
+
+    }
+
+}
+
+
+/* LISTENERS */
+
+function iniciarListeners() {
+
+    pararListeners();
+
+    listeners.push(
+        onValue(
+            ref(db, PATH_CONFIG),
+            snapshot => {
+
+                configuracaoSalva = snapshot.val();
+
+                atualizarFormularioSeLimpo();
+                atualizarStatus();
+
+            },
+            erro => console.error("Erro nas configurações da Central:", erro)
+        )
+    );
+
+
+    listeners.push(
+        onValue(
+            ref(db, PATH_APLICADA),
+            snapshot => {
+
+                configuracaoAplicada = snapshot.val();
+
+                atualizarStatus();
+
+            },
+            erro => console.error("Erro na confirmação da Central:", erro)
+        )
+    );
+
+
+    listeners.push(
+        onValue(
+            ref(db, PATH_HEARTBEAT),
+            snapshot => {
+
+                const dados = snapshot.val();
+
+                timestampEsp32 = dados
+                    ? paraMs(dados.timestamp)
+                    : null;
+
+                atualizarStatus();
+
+            },
+            erro => console.error("Erro no heartbeat:", erro)
+        )
+    );
+
+
+    intervaloTela = setInterval(atualizarStatus, 5000);
+
+}
+
+
+function pararListeners() {
+
+    listeners.forEach(parar => {
+        try {
+            parar();
+        } catch (erro) {
+            console.warn("Erro ao encerrar listener:", erro);
+        }
+    });
+
+    listeners = [];
+
+    if (intervaloTela) {
+        clearInterval(intervaloTela);
+        intervaloTela = null;
+    }
+
+}
+
+
+/* LOGIN */
+
+function traduzirErroLogin(erro) {
+
+    switch (erro?.code) {
+
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+        case "auth/user-not-found":
+        case "auth/invalid-email":
+            return "Senha incorreta.";
+
+        case "auth/too-many-requests":
+            return "Muitas tentativas. Aguarde alguns minutos.";
+
+        case "auth/network-request-failed":
+            return "Sem conexão com a internet.";
+
+        default:
+            return "Não foi possível entrar.";
+
+    }
+
+}
+
+
+async function entrar() {
+
+    const senha = campoSenha.value;
+
+    if (!senha) {
+        mensagem(loginMsg, "Digite a senha.", "erro");
+        campoSenha.focus();
+        return;
+    }
+
+    btnEntrar.disabled = true;
+    mensagem(loginMsg, "Verificando...");
+
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            ADMIN_EMAIL,
+            senha
+        );
+
+        campoSenha.value = "";
+
+        mensagem(loginMsg, "");
+
+        formularioAlterado = false;
+
+        telaLogin.hidden = true;
+        telaConfig.hidden = false;
+
+        preencherFormulario(PADRAO);
+
+        iniciarListeners();
+
+    } catch (erro) {
+
+        console.error("Erro no login:", erro);
+
+        mensagem(loginMsg, traduzirErroLogin(erro), "erro");
+
+        campoSenha.select();
+
+    } finally {
+
+        btnEntrar.disabled = false;
+
+    }
+
+}
+
+
+/* SAIR */
+
+async function sair() {
+
+    pararListeners();
+
+    try {
+        await signOut(auth);
+    } catch (erro) {
+        console.error("Erro ao sair:", erro);
+    }
+
+    configuracaoSalva = null;
+    configuracaoAplicada = null;
+    timestampEsp32 = null;
+
+    formularioAlterado = false;
+
+    window.location.replace("index.html");
+}
+
+
+/* EVENTOS */
+
+[
+    "ronda-ativa",
+    "intervalo",
+    "caixa1",
+    "caixa2",
+    "caixa_principal",
+    "temperatura",
+    "umidade",
+    "pressao",
+    "chuva",
+    "repouso-ativado",
+    "repouso-inicio",
+    "repouso-fim",
+    "brilho-auto",
+    "brilho-dia",
+    "brilho-noite",
+    "brilho-fixo"
+].forEach(id => {
+
+    const evento = ler(id).type === "range" ? "input" : "change";
+
+    ler(id).addEventListener(evento, () => {
+        formularioAlterado = true;
+        atualizarVisibilidade();
+        mensagem(salvarMsg, "Há alterações ainda não salvas.", "aviso");
+    });
+
+});
+
+btnEntrar.addEventListener("click", entrar);
+btnSalvar.addEventListener("click", salvar);
+btnSair.addEventListener("click", sair);
+btnHistorico.addEventListener("click", gerarPdfHistorico);
+
+campoSenha.addEventListener("keydown", evento => {
+    if (evento.key === "Enter") entrar();
+});
+
+</script>
+
+    <script>
+    /* Selo ESP32 da barra superior: apenas espelha o texto de #status-esp32,
+       sem alterar a lógica existente da página. */
+    (function () {
+        const origem = document.getElementById("status-esp32");
+        const selo = document.getElementById("selo-esp32");
+        const txt = document.getElementById("selo-esp32-txt");
+        if (!origem || !selo || !txt) return;
+
+        function atualizar() {
+            const t = origem.textContent || "";
+            selo.classList.remove("on", "off");
+            if (t.includes("🟢")) {
+                selo.classList.add("on");
+                txt.textContent = "ONLINE";
+            } else if (t.includes("🔴")) {
+                selo.classList.add("off");
+                txt.textContent = "OFFLINE";
+            } else {
+                txt.textContent = "AGUARDANDO";
+            }
+        }
+
+        new MutationObserver(atualizar).observe(origem, {
+            childList: true, characterData: true, subtree: true
+        });
+        atualizar();
+    })();
+    </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+        .then(registro => {
+            console.log("PWA ativa");
+            registro.update();
+        })
+        .catch(erro => console.error("Erro PWA:", erro));
+}
+</script>
+
+</body>
+</html>
